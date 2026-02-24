@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 228 33% 8%;
+  --foreground: 210 40% 98%;
+  --card: 226 38% 12%;
+  --border: 226 30% 24%;
+  --muted: 220 16% 20%;
+  --primary: 203 89% 62%;
+  --accent: 266 100% 74%;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+.glass {
+  @apply rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xl shadow-2xl shadow-black/25;
+}
+
+.weather-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle at top left, rgba(98, 191, 255, 0.35), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(134, 95, 255, 0.3), transparent 35%),
+    linear-gradient(165deg, #0b1120, #1f2937);
+}
+
+.weather-bg.sunny::after,
+.weather-bg.rain::after,
+.weather-bg.clouds::after,
+.weather-bg.thunder::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.weather-bg.sunny::after {
+  background: radial-gradient(circle at 80% 15%, rgba(255, 211, 106, 0.65), transparent 20%);
+}
+
+.weather-bg.rain::after {
+  background-image: repeating-linear-gradient(
+    105deg,
+    rgba(167, 204, 255, 0.12) 0,
+    rgba(167, 204, 255, 0.12) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+  animation: rain 0.9s linear infinite;
+}
+
+@keyframes rain {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(12px); }
+}
